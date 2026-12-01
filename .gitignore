@@ -1,0 +1,7 @@
+.agents/
+.claude/settings.local.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

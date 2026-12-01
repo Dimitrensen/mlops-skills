@@ -1,0 +1,21 @@
+{
+  "name": "mlops-skills",
+  "version": "0.1.0",
+  "description": "Agent Skills for MLOps: field guides for learning, investigating, and operating production machine learning systems.",
+  "author": {
+    "name": "Dimitrios Alexiou"
+  },
+  "repository": "https://github.com/Dimitrensen/mlops-skills",
+  "license": "MIT",
+  "keywords": [
+    "mlops",
+    "agent-skills",
+    "machine-learning",
+    "mlflow",
+    "kubeflow",
+    "kubernetes",
+    "mcp",
+    "observability"
+  ],
+  "skills": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Dimitrensen",
+  "owner": {
+    "name": "Dimitrios Alexiou"
+  },
+  "plugins": [
+    {
+      "name": "mlops-skills",
+      "source": "./",
+      "description": "Agent Skills for MLOps: field guides for learning, investigating, and operating production ML systems.",
+      "category": "engineering",
+      "keywords": [
+        "mlops",
+        "machine-learning",
+        "mlflow",
+        "kubernetes",
+        "mcp"
+      ]
+    }
+  ],
+  "description": "Agent Skills for MLOps. Works in Claude Code, Codex, Cursor, and via npx skills."
+}
