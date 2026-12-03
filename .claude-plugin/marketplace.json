@@ -7,12 +7,13 @@
     {
       "name": "mlops-skills",
       "source": "./",
-      "description": "Agent Skills for MLOps: field guides for learning, investigating, and operating production ML systems.",
+      "description": "Thirteen Agent Skills for the MLOps lifecycle. Compatible with any Agent Skills harness.",
       "category": "engineering",
       "keywords": [
         "mlops",
         "machine-learning",
         "mlflow",
+        "kubeflow",
         "kubernetes",
         "mcp"
       ]

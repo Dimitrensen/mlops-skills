@@ -6,9 +6,10 @@ names how common platforms encode the same gates.
 ## Registry stages
 
 MLflow Model Registry (and equivalents: SageMaker Model Registry, Vertex
-Model Registry, Azure ML registries) keep a model version in stages or
-aliases such as Staging and Production. A stage transition is an auditable
-event. Production is a named alias, not "the latest file in the bucket".
+Model Registry, Azure ML registries) keep a model version behind aliases
+such as `staging` and `champion` (older APIs used stages). Moving an
+alias is an auditable event. Production is a named alias that points at
+a version.
 
 The agent may request a transition. The platform records who approved it.
 

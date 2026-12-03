@@ -1,7 +1,7 @@
 {
   "name": "mlops-skills",
-  "version": "0.1.0",
-  "description": "Agent Skills for MLOps: field guides for learning, investigating, and operating production machine learning systems.",
+  "version": "0.2.0",
+  "description": "Thirteen Agent Skills for the MLOps lifecycle. Compatible with any Agent Skills harness.",
   "author": {
     "name": "Dimitrios Alexiou"
   },
@@ -14,10 +14,21 @@
     "mlflow",
     "kubeflow",
     "kubernetes",
-    "mcp",
-    "observability"
+    "mcp"
   ],
   "skills": [
-    "./skills/agentic-mlops"
+    "./skills/ml-solution-design",
+    "./skills/data-ingestion",
+    "./skills/data-validation",
+    "./skills/feature-engineering",
+    "./skills/experiment-tracking",
+    "./skills/model-training",
+    "./skills/model-registry",
+    "./skills/ml-pipelines",
+    "./skills/model-serving",
+    "./skills/model-monitoring",
+    "./skills/ml-secops",
+    "./skills/agentic-mlops",
+    "./skills/mcp-server-engineering"
   ]
 }

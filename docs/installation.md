@@ -1,10 +1,7 @@
 # Installation
 
-Skills follow the [Agent Skills](https://agentskills.io) format. Any compatible
-agent can load them.
-
-This repository is early access. Installing it today gives you the catalogue
-and authoring standard. Individual skills land on `main` as they are completed.
+Skills follow the [Agent Skills](https://agentskills.io) format. Any
+compatible agent can load them.
 
 ## Any harness (skills CLI)
 
@@ -12,7 +9,7 @@ and authoring standard. Individual skills land on `main` as they are completed.
 npx skills add Dimitrensen/mlops-skills
 ```
 
-`--skill <name>` installs one skill once it exists.
+`--skill <name>` installs one skill.
 
 ```bash
 npx skills update
@@ -30,17 +27,11 @@ refreshes skills you already installed.
 Or copy a single skill:
 
 ```bash
-cp -r skills/agentic-mlops ~/.claude/skills/
+cp -r skills/ml-pipelines ~/.claude/skills/
 ```
-
-(after that skill exists).
 
 ## Codex, Cursor, Copilot, Gemini, others
 
 Point the agent at this repository, or copy `skills/<skill>/` into the
 directory your harness documents (`.agents/skills/`, `.claude/skills/`,
 `.cursor/skills/`, …).
-
-Google Antigravity wants a flat `.agents/skills/<skill>/` tree. That layout is
-generated on demand and is not committed. When the generator lands, the command
-will be `python scripts/build-antigravity.py`.

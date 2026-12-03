@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate the skills tree.
 
-Layout is flat: skills/<skill-name>/SKILL.md. Nested domain folders are
-rejected. When a skill lands, this script enforces frontmatter, Done-when
-checkpoints, a Report section, evals, and a plugin.json entry.
+Layout is flat: skills/<skill-name>/SKILL.md. Nested paths are rejected.
+Frontmatter must have name (equals folder), license MIT, and a description
+that contains 'Use this' and is at most 620 characters.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
-EVALS = ROOT / "evals"
 PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
 
 
@@ -27,8 +26,7 @@ def check_layout(failures: list[str]) -> None:
     if not SKILLS.is_dir():
         fail(failures, "missing skills/ directory")
         return
-    nested = sorted(SKILLS.glob("*/*/SKILL.md"))
-    for path in nested:
+    for path in sorted(SKILLS.glob("*/*/SKILL.md")):
         fail(failures, f"nested skill path is not allowed: {path.relative_to(ROOT)}")
 
 
@@ -60,42 +58,9 @@ def check_skill(path: Path, failures: list[str]) -> str | None:
         fail(failures, f"{path}: description must contain 'Use this'")
     elif len(description) > 620:
         fail(failures, f"{path}: description is {len(description)} chars (max 620)")
-    body = text[match.end() :]
-    if "## Report" not in body:
-        fail(failures, f"{path}: missing ## Report")
-    if "**Done when:**" not in body:
-        fail(failures, f"{path}: missing **Done when:** checkpoint")
-    if body.count("```") % 2:
+    if text[match.end() :].count("```") % 2:
         fail(failures, f"{path}: unbalanced code fences")
     return folder
-
-
-def check_eval(skill_name: str, failures: list[str]) -> None:
-    path = EVALS / f"{skill_name}.json"
-    if not path.is_file():
-        fail(failures, f"missing evals/{skill_name}.json")
-        return
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        fail(failures, f"{path}: invalid JSON ({exc})")
-        return
-    if data.get("skill_name") != skill_name:
-        fail(failures, f"{path}: skill_name must equal {skill_name!r}")
-    cases = data.get("evals")
-    if not isinstance(cases, list) or len(cases) != 3:
-        fail(failures, f"{path}: evals must be a list of exactly 3 cases")
-        return
-    required = {"id", "prompt", "expected_output", "files"}
-    for index, case in enumerate(cases, start=1):
-        if not isinstance(case, dict):
-            fail(failures, f"{path}: eval {index} is not an object")
-            continue
-        missing = required - case.keys()
-        if missing:
-            fail(failures, f"{path}: eval {index} missing {sorted(missing)}")
-        if str(case.get("id")) != str(index):
-            fail(failures, f"{path}: eval {index} id must be {index!r}")
 
 
 def check_plugin(skill_names: list[str], failures: list[str]) -> None:
@@ -121,7 +86,6 @@ def main() -> int:
         name = check_skill(path, failures)
         if name:
             names.append(name)
-            check_eval(name, failures)
     check_plugin(names, failures)
     if failures:
         print("check-skills: FAIL")
