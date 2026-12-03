@@ -30,14 +30,14 @@ refreshes skills you already installed.
 Or copy a single skill:
 
 ```bash
-cp -r skills/foundations/ml-fundamentals ~/.claude/skills/
+cp -r skills/agentic-mlops ~/.claude/skills/
 ```
 
 (after that skill exists).
 
 ## Codex, Cursor, Copilot, Gemini, others
 
-Point the agent at this repository, or copy `skills/<domain>/<skill>/` into the
+Point the agent at this repository, or copy `skills/<skill>/` into the
 directory your harness documents (`.agents/skills/`, `.claude/skills/`,
 `.cursor/skills/`, …).
 

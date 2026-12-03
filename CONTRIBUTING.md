@@ -22,10 +22,10 @@ at a time, complete, with evals. Empty `SKILL.md` stubs will be rejected.
 
 ## Adding a skill
 
-1. Put it under the domain it belongs to: `skills/<domain>/<skill-name>/`.
+1. Create `skills/<skill-name>/` at the top of `skills/` — no domain folder.
 2. Write `SKILL.md` in the shape in `docs/authoring-skills.md`.
 3. Add `evals/<skill-name>.json` with three cases (learn, diagnose, push back).
-4. Add `./skills/<domain>/<skill-name>` to `.claude-plugin/plugin.json`.
+4. Add `./skills/<skill-name>` to `.claude-plugin/plugin.json`.
 5. Add a catalogue row to `README.md`.
 6. Run `python scripts/check-skills.py` and fix what it reports.
 

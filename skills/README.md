@@ -1,9 +1,9 @@
 # Skills tree
 
-Canonical layout: `skills/<domain>/<skill-name>/SKILL.md`.
+Canonical layout: `skills/<skill-name>/SKILL.md`.
 
-The eleven domain folders are locked. They stay empty until a complete skill
-lands — no placeholder `SKILL.md` files.
+Domains in the README are a catalogue. They are not directories. Nested
+`skills/<domain>/<skill>/` paths are rejected by the validator.
 
 See [`docs/architecture.md`](../docs/architecture.md) for the catalogue and
 [`AGENTS.md`](../AGENTS.md) for the authoring contract.

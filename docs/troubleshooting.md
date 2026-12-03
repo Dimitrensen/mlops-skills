@@ -9,7 +9,7 @@ restate this procedure.
 - Label every finding **confirmed**, **suspected**, or **unknown**.
 - Prefer read-only diagnostics. Propose mutating commands and wait.
 - Distinguish the MCP server (exposes tools) from the agent (decides).
-- Default Ansible and other automation to check / dry-run.
+- Default mutating tools to dry-run / draft. Propose apply; wait for named approval.
 
 ## Procedure
 

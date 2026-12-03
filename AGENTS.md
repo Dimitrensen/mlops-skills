@@ -6,10 +6,19 @@ the public catalogue. This file is the contract for changing it.
 ## What this repo is
 
 A collection of MLOps Agent Skills organised around the machine learning
-lifecycle. Canonical path: `skills/<domain>/<skill-name>/SKILL.md`.
+lifecycle. Canonical path: `skills/<skill-name>/SKILL.md`.
 
-Early access: the eleven domains are locked. Skills land complete. Empty
-`SKILL.md` stubs are forbidden.
+Domains in the README are a catalogue, not directories. Do not nest
+`skills/<domain>/<skill>/`.
+
+Early access: skills land complete. Empty `SKILL.md` stubs are forbidden.
+
+## Audience and sources
+
+Write for MLOps engineers in general. Teach the control plane the industry
+already uses (registry stages, eval gates, environment protection, audit).
+The author's homelab is a test harness. It is not a template. Do not turn a
+personal stack into the skill's subject.
 
 ## The shape of every skill
 
@@ -29,7 +38,7 @@ Investigation: [`docs/troubleshooting.md`](docs/troubleshooting.md).
 
 - **One responsibility per skill.** Cross-reference siblings by name.
 - **Be opinionated and explain why.**
-- **Principles over vendors.** MLflow, Kubeflow, PyTorch, CUDA illustrate.
+- **Principles over vendors.** MLflow, Kubeflow, SageMaker, GitHub illustrate.
   Vendor syntax lives in `references/`.
 - **Never invent evidence.** Missing logs stay missing. Name the next command.
 - **Read-only first.** Propose mutating commands; do not run them unasked.
@@ -45,11 +54,11 @@ python scripts/check-skills.py
 When you add a skill, also add its path to `.claude-plugin/plugin.json`, a
 README catalogue row, and `evals/<skill>.json`.
 
-## Locked domains
+## Catalogue domains
 
-`foundations`, `data-engineering`, `model-training`, `experiment-tracking`,
-`ml-pipelines`, `model-serving`, `ml-observability`, `gpu-infrastructure`,
-`cloud-mlops`, `agentic-mlops`, `ml-secops`.
+README groups skills into: foundations, data-engineering, model-training,
+experiment-tracking, ml-pipelines, model-serving, ml-observability,
+gpu-infrastructure, cloud-mlops, agentic-mlops, ml-secops.
 
 Do not add a twelfth domain. Reliability, capacity, and cost fold into GPU,
 serving, and observability. Security is `ml-secops`.

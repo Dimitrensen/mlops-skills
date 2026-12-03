@@ -49,7 +49,7 @@ Security is **ML-SecOps**.
 | 📊 Observability | 1 planned | Drift, prediction quality, latency, alerting |
 | ⚡ Accelerators | 1 planned | CUDA, GPU scheduling, NPU/edge inference, memory errors |
 | ☁️ Cloud & platform | later | Kubernetes, IAM, storage, Terraform — not a single-cloud tutorial |
-| 🤖 Agentic MLOps | 1 shipped, 1 planned | MCP servers, Ansible check-mode, agentic CI/CD |
+| 🤖 Agentic MLOps | 1 shipped, 1 planned | Agents on the control plane: identity, promotion gates, HITL |
 | 🔐 ML-SecOps | later | Supply chain, secrets, access, adversarial risk |
 
 LLMOps (prompts, RAG, agent tracing) is a later domain. Classic MLOps first.
@@ -60,7 +60,7 @@ Skills land one at a time, complete, with evals. No stubs.
 
 | Skill | Domain | Status | What it does |
 | ----- | ------ | ------ | ------------ |
-| [`agentic-mlops-automation`](skills/agentic-mlops/agentic-mlops-automation/SKILL.md) | Agentic MLOps | shipped | Dry-run first; apply only after named approval |
+| [`agentic-mlops`](skills/agentic-mlops/SKILL.md) | Agentic MLOps | shipped | Agent inherits registry, eval, and deploy gates — no chat-to-prod |
 | `ml-fundamentals` | Foundations | planned | Shared vocabulary so the agent and the engineer mean the same thing |
 | `data-validation` | Data engineering | planned | Catch silent training-set lies before they become a model |
 | `model-training-basics` | Model training | planned | A training job you can reproduce, resume, and explain |
@@ -90,8 +90,9 @@ flowchart TD
 
     MCP["🤖 mcp-server-engineering"] -.-> KF
     MCP -.-> SV
-    AG["🤖 agentic-mlops-automation"] -.-> MCP
+    AG["🤖 agentic-mlops"] -.-> MCP
     AG -.-> MON
+    AG -.-> MR
 ```
 
 Cross-cutting once they exist: **ML-SecOps** on every promotion, **cloud &
@@ -123,7 +124,7 @@ trigger.
 
 | You say | What should load | What should change |
 | ------- | ---------------- | ------------------ |
-| "just run the playbook, check mode takes too long" | `agentic-mlops-automation` | Refuses apply; asks for `--check --diff` and a named environment |
+| "skip staging, just set the production alias" | `agentic-mlops` | Refuses; asks for the registry stage, eval report, and environment gate |
 | "the accuracy plot looks fine but prod is garbage" | `ml-monitoring` | Asks for a training/serving skew check before a retrain |
 | "we promoted the model and the endpoint still serves v3" | `mlflow-model-registry` | Traces alias → version → artifact URI; does not restart the pod first |
 
@@ -136,7 +137,7 @@ npx skills add Dimitrensen/mlops-skills
 Early access: this installs the collection as it stands. Skills appear in the
 installer as they land on `main`.
 
-To invoke one deliberately, name it: *"use the agentic-mlops-automation skill"*.
+To invoke one deliberately, name it: *"use the agentic-mlops skill"*.
 
 ## 📥 Installation
 
@@ -148,26 +149,22 @@ To invoke one deliberately, name it: *"use the agentic-mlops-automation skill"*.
 ```
 
 **Any harness** — Codex, Cursor, Copilot, Gemini, others — through the skills
-CLI above, or by copying `skills/<domain>/<skill>/` into the directory your
+CLI above, or by copying `skills/<skill>/` into the directory your
 agent documents.
 
 Full notes: [`docs/installation.md`](docs/installation.md).
 
 ## 🏠 Homelab
 
-Skills are developed and exercised against a live homelab: k3s, MLflow tracking
-and registry, Prometheus / Grafana / Loki, GPU and NPU inference, Ansible MCP
-in check mode.
-
-The lab is a test harness. It is not a dependency. Inventory, hostnames, and
-credentials stay out of this repository. Every skill must work against any
-cluster or tracking server.
+Skills may be exercised against a live homelab. The lab is a test harness, not
+the subject of the skills. Inventory, hostnames, and credentials stay out of
+this repository. Every skill must work against any cluster or tracking server.
 
 ## 🗺️ Roadmap
 
 - [x] Domain map, authoring standard, dual-mode contract
 - [x] Plugin skeleton, validator, CI
-- [x] `agentic-mlops-automation` — dry-run first, named approval to apply
+- [x] `agentic-mlops` — agent on the ML control plane, no chat-to-prod
 - [ ] `ml-fundamentals` — first complete skill + evals
 - [ ] Data validation and training pair
 - [ ] MLflow tracking and registry

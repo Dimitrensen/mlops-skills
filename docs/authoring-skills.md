@@ -6,11 +6,14 @@ The format of a skill in this repository. Repo-wide conventions are in
 ## Layout
 
 ```text
-skills/<domain>/<skill-name>/
+skills/<skill-name>/
     SKILL.md                  required
     references/<topic>.md     optional — vendor syntax, matrices, command catalogues
 evals/<skill-name>.json       required once the skill lands
 ```
+
+Do not nest `skills/<domain>/<skill-name>/`. Catalogue domains live in the
+README only.
 
 `name` in frontmatter equals the folder name. Skill names are unique across the
 whole repo.
@@ -70,3 +73,5 @@ written the way people type.
 - Opinionated, with the reason. A rule without a reason is not memorable.
 - Principles over vendors. Name MLflow, Kubeflow, PyTorch, CUDA to illustrate.
 - Never copy homelab inventory into a skill.
+- Write the practice the industry uses. Do not template a skill from the
+  author's personal stack.

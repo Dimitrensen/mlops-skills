@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate the skills tree.
 
-Early access: zero SKILL.md files is valid. Domain folders must match the
-locked catalogue. When a skill lands, this script enforces frontmatter,
-Done-when checkpoints, a Report section, and a plugin.json entry.
+Layout is flat: skills/<skill-name>/SKILL.md. Nested domain folders are
+rejected. When a skill lands, this script enforces frontmatter, Done-when
+checkpoints, a Report section, evals, and a plugin.json entry.
 """
 
 from __future__ import annotations
@@ -18,38 +18,18 @@ SKILLS = ROOT / "skills"
 EVALS = ROOT / "evals"
 PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
 
-EXPECTED_DOMAINS = [
-    "foundations",
-    "data-engineering",
-    "model-training",
-    "experiment-tracking",
-    "ml-pipelines",
-    "model-serving",
-    "ml-observability",
-    "gpu-infrastructure",
-    "cloud-mlops",
-    "agentic-mlops",
-    "ml-secops",
-]
-
 
 def fail(failures: list[str], message: str) -> None:
     failures.append(message)
 
 
-def check_domains(failures: list[str]) -> None:
+def check_layout(failures: list[str]) -> None:
     if not SKILLS.is_dir():
         fail(failures, "missing skills/ directory")
         return
-    found = sorted(
-        p.name for p in SKILLS.iterdir() if p.is_dir() and not p.name.startswith(".")
-    )
-    extra = [name for name in found if name not in EXPECTED_DOMAINS]
-    missing = [name for name in EXPECTED_DOMAINS if name not in found]
-    for name in extra:
-        fail(failures, f"unexpected domain folder: skills/{name}")
-    for name in missing:
-        fail(failures, f"missing domain folder: skills/{name}")
+    nested = sorted(SKILLS.glob("*/*/SKILL.md"))
+    for path in nested:
+        fail(failures, f"nested skill path is not allowed: {path.relative_to(ROOT)}")
 
 
 def check_skill(path: Path, failures: list[str]) -> str | None:
@@ -134,8 +114,8 @@ def check_plugin(skill_names: list[str], failures: list[str]) -> None:
 
 def main() -> int:
     failures: list[str] = []
-    check_domains(failures)
-    skill_files = sorted(SKILLS.glob("*/*/SKILL.md"))
+    check_layout(failures)
+    skill_files = sorted(SKILLS.glob("*/SKILL.md"))
     names: list[str] = []
     for path in skill_files:
         name = check_skill(path, failures)
@@ -148,7 +128,7 @@ def main() -> int:
         for item in failures:
             print(f"  - {item}")
         return 1
-    print(f"check-skills: OK ({len(names)} skill(s), {len(EXPECTED_DOMAINS)} domains)")
+    print(f"check-skills: OK ({len(names)} skill(s))")
     return 0
 
 
