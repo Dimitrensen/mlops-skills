@@ -45,25 +45,25 @@ twelfth domain — they fold into GPU infrastructure, serving, and observability
 LLMOps (prompts, RAG, agent tracing) is a later domain. It is not mixed into
 v0.1 except where MCP necessarily talks to agents.
 
-## v0.1 skills (planned)
+## v0.1 skills
 
 Twelve skills. Vendor names appear because that is how engineers search; the
 skill body still teaches the principle, with vendor syntax in `references/`.
 
-| Skill | Domain |
-| ----- | ------ |
-| `ml-fundamentals` | foundations |
-| `data-validation` | data-engineering |
-| `model-training-basics` | model-training |
-| `pytorch-troubleshooting` | model-training |
-| `mlflow-tracking` | experiment-tracking |
-| `mlflow-model-registry` | experiment-tracking |
-| `kubeflow-pipelines` | ml-pipelines |
-| `gpu-troubleshooting` | gpu-infrastructure |
-| `model-serving` | model-serving |
-| `ml-monitoring` | ml-observability |
-| `mcp-server-engineering` | agentic-mlops |
-| `agentic-mlops-automation` | agentic-mlops |
+| Skill | Domain | Status |
+| ----- | ------ | ------ |
+| `agentic-mlops-automation` | agentic-mlops | shipped |
+| `ml-fundamentals` | foundations | planned |
+| `data-validation` | data-engineering | planned |
+| `model-training-basics` | model-training | planned |
+| `pytorch-troubleshooting` | model-training | planned |
+| `mlflow-tracking` | experiment-tracking | planned |
+| `mlflow-model-registry` | experiment-tracking | planned |
+| `kubeflow-pipelines` | ml-pipelines | planned |
+| `gpu-troubleshooting` | gpu-infrastructure | planned |
+| `model-serving` | model-serving | planned |
+| `ml-monitoring` | ml-observability | planned |
+| `mcp-server-engineering` | agentic-mlops | planned |
 
 `cloud-mlops` and `ml-secops` have no v0.1 skill. Their folders exist so the
 map does not churn when those skills land.

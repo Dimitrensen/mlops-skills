@@ -17,5 +17,7 @@
     "mcp",
     "observability"
   ],
-  "skills": []
+  "skills": [
+    "./skills/agentic-mlops/agentic-mlops-automation"
+  ]
 }

@@ -5,7 +5,8 @@ on demand by a coding agent.
 
 [![early access](https://img.shields.io/badge/status-early%20access-yellow?style=for-the-badge&labelColor=24292E)](https://github.com/Dimitrensen/mlops-skills)
 [![11 domains](https://img.shields.io/badge/domains-11-0969DA?style=for-the-badge&labelColor=24292E)](#-skills-catalogue)
-[![12 planned skills](https://img.shields.io/badge/planned%20skills-12-2EA043?style=for-the-badge&labelColor=24292E)](#v01-skills)
+[![1 shipped](https://img.shields.io/badge/shipped-1-2EA043?style=for-the-badge&labelColor=24292E)](#v01-skills)
+[![11 planned skills](https://img.shields.io/badge/planned%20skills-11-6E7781?style=for-the-badge&labelColor=24292E)](#v01-skills)
 [![Harness agnostic](https://img.shields.io/badge/harness-agnostic-8250DF?style=for-the-badge&labelColor=24292E)](https://agentskills.io)
 [![MIT License](https://img.shields.io/badge/license-MIT-0969DA?style=for-the-badge&labelColor=24292E)](LICENSE)
 
@@ -48,29 +49,29 @@ Security is **ML-SecOps**.
 | 📊 Observability | 1 planned | Drift, prediction quality, latency, alerting |
 | ⚡ Accelerators | 1 planned | CUDA, GPU scheduling, NPU/edge inference, memory errors |
 | ☁️ Cloud & platform | later | Kubernetes, IAM, storage, Terraform — not a single-cloud tutorial |
-| 🤖 Agentic MLOps | 2 planned | MCP servers, Ansible check-mode, agentic CI/CD |
+| 🤖 Agentic MLOps | 1 shipped, 1 planned | MCP servers, Ansible check-mode, agentic CI/CD |
 | 🔐 ML-SecOps | later | Supply chain, secrets, access, adversarial risk |
 
 LLMOps (prompts, RAG, agent tracing) is a later domain. Classic MLOps first.
 
 ### v0.1 skills
 
-Status: **planned**. Skills land one at a time, complete, with evals. No stubs.
+Skills land one at a time, complete, with evals. No stubs.
 
-| Skill | Domain | What it will do |
-| ----- | ------ | --------------- |
-| `ml-fundamentals` | Foundations | Shared vocabulary so the agent and the engineer mean the same thing |
-| `data-validation` | Data engineering | Catch silent training-set lies before they become a model |
-| `model-training-basics` | Model training | A training job you can reproduce, resume, and explain |
-| `pytorch-troubleshooting` | Model training | Diagnose CUDA OOM, NaNs, frozen graphs, and "it won't learn" |
-| `mlflow-tracking` | Experiment tracking | Runs, params, metrics, artifacts — comparison without folklore |
-| `mlflow-model-registry` | Experiment tracking | Version, alias, promote, roll back. Lineage or it did not happen |
-| `kubeflow-pipelines` | Pipelines | Why this component failed, and whether retrying it is sane |
-| `gpu-troubleshooting` | Accelerators | Drivers, visibility, scheduling, utilisation, NPU/edge devices |
-| `model-serving` | Serving | Ship an artifact behind an API with a rollback path |
-| `ml-monitoring` | Observability | Drift and quality from evidence, not from a dashboard vibe |
-| `mcp-server-engineering` | Agentic MLOps | Build and operate MCP servers that expose the platform to agents |
-| `agentic-mlops-automation` | Agentic MLOps | Ansible check-mode, agentic CI/CD, human approval for mutations |
+| Skill | Domain | Status | What it does |
+| ----- | ------ | ------ | ------------ |
+| [`agentic-mlops-automation`](skills/agentic-mlops/agentic-mlops-automation/SKILL.md) | Agentic MLOps | shipped | Dry-run first; apply only after named approval |
+| `ml-fundamentals` | Foundations | planned | Shared vocabulary so the agent and the engineer mean the same thing |
+| `data-validation` | Data engineering | planned | Catch silent training-set lies before they become a model |
+| `model-training-basics` | Model training | planned | A training job you can reproduce, resume, and explain |
+| `pytorch-troubleshooting` | Model training | planned | Diagnose CUDA OOM, NaNs, frozen graphs, and "it won't learn" |
+| `mlflow-tracking` | Experiment tracking | planned | Runs, params, metrics, artifacts — comparison without folklore |
+| `mlflow-model-registry` | Experiment tracking | planned | Version, alias, promote, roll back. Lineage or it did not happen |
+| `kubeflow-pipelines` | Pipelines | planned | Why this component failed, and whether retrying it is sane |
+| `gpu-troubleshooting` | Accelerators | planned | Drivers, visibility, scheduling, utilisation, NPU/edge devices |
+| `model-serving` | Serving | planned | Ship an artifact behind an API with a rollback path |
+| `ml-monitoring` | Observability | planned | Drift and quality from evidence, not from a dashboard vibe |
+| `mcp-server-engineering` | Agentic MLOps | planned | Build and operate MCP servers that expose the platform to agents |
 
 ## 🔄 Lifecycle
 
@@ -122,8 +123,8 @@ trigger.
 
 | You say | What should load | What should change |
 | ------- | ---------------- | ------------------ |
+| "just run the playbook, check mode takes too long" | `agentic-mlops-automation` | Refuses apply; asks for `--check --diff` and a named environment |
 | "the accuracy plot looks fine but prod is garbage" | `ml-monitoring` | Asks for a training/serving skew check before a retrain |
-| "CUDA out of memory on rank 3, job keeps getting preempted" | `gpu-troubleshooting` / `pytorch-troubleshooting` | Collects device visibility and batch size *before* suggesting `empty_cache` |
 | "we promoted the model and the endpoint still serves v3" | `mlflow-model-registry` | Traces alias → version → artifact URI; does not restart the pod first |
 
 ## 🚀 Quick start
@@ -135,7 +136,7 @@ npx skills add Dimitrensen/mlops-skills
 Early access: this installs the collection as it stands. Skills appear in the
 installer as they land on `main`.
 
-To invoke one deliberately, name it: *"use the mlflow-tracking skill"*.
+To invoke one deliberately, name it: *"use the agentic-mlops-automation skill"*.
 
 ## 📥 Installation
 
@@ -166,11 +167,12 @@ cluster or tracking server.
 
 - [x] Domain map, authoring standard, dual-mode contract
 - [x] Plugin skeleton, validator, CI
+- [x] `agentic-mlops-automation` — dry-run first, named approval to apply
 - [ ] `ml-fundamentals` — first complete skill + evals
 - [ ] Data validation and training pair
 - [ ] MLflow tracking and registry
 - [ ] Pipelines, accelerators, serving, monitoring
-- [ ] MCP servers and agentic automation
+- [ ] `mcp-server-engineering`
 - [ ] ML-SecOps and cloud/platform skills
 - [ ] skills.sh listing
 - [ ] Eval runner against a no-skill baseline
