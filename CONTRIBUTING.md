@@ -7,6 +7,7 @@ Read [`AGENTS.md`](AGENTS.md) before changing a skill.
 - A new skill covering one MLOps responsibility no existing skill covers
 - A fix to an existing skill (wrong command, missing step, invented claim)
 - A `references/` file for vendor syntax that would bloat `SKILL.md`
+- A small `scripts/` CLI the agent can run (dry-run default, stdlib if possible)
 
 ## Out of scope
 

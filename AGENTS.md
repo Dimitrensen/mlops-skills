@@ -29,6 +29,8 @@ author's homelab is a test harness, not a template.
 5. **Related skills** — upstream / downstream.
 
 Optional `references/` for vendor syntax that would bloat `SKILL.md`.
+Optional `scripts/` for small CLIs the agent can run. Default to
+dry-run; `--apply` is opt-in. Stdlib if the check can be stdlib.
 
 ## Rules
 

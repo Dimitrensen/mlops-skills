@@ -91,11 +91,20 @@ Or copy `skills/<name>/` into the directory your harness documents.
 ```text
 skills/<skill-name>/
     SKILL.md           required
+    scripts/           optional CLIs the agent can run
     references/        optional vendor depth
 ```
 
 Each `SKILL.md` is a short procedure: when to use it, numbered steps, related
 skills. Tools illustrate the principle. They are not the subject.
+
+`model-registry`, `ml-pipelines`, and `model-serving` ship a handful of
+scripts (eval gate, alias plan, KFP compile, alias vs endpoint check).
+Stdlib checks need no extra packages. To compile the DAG or apply an
+alias: `pip install -r requirements-scripts.txt`.
+
+The illustration stack is
+[`skills/ml-pipelines/references/stack.md`](skills/ml-pipelines/references/stack.md).
 
 ## License
 

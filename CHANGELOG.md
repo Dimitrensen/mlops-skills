@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Scripts on the weekly skills: `eval_gate.py` and `alias_plan.py`
+  (registry), `pipeline.py` (Kubeflow compile), `serve_alias.py`
+  (alias vs endpoint). Illustration stack in
+  `skills/ml-pipelines/references/stack.md`.
+- Validator runs the stdlib CLIs and, when `kfp` is installed,
+  compiles the illustration pipeline.
+
 ## [0.2.0] — 2026-12-04
 
 ### Added

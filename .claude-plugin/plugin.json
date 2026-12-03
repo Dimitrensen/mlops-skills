@@ -1,6 +1,6 @@
 {
   "name": "mlops-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Thirteen Agent Skills for the MLOps lifecycle. Compatible with any Agent Skills harness.",
   "author": {
     "name": "Dimitrios Alexiou"

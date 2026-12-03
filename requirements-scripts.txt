@@ -1,0 +1,7 @@
+# Optional. Stdlib CLIs (eval_gate, alias_plan dry-run, serve_alias check
+# with explicit versions) need nothing. Install this to compile the
+# Kubeflow pipeline, apply an alias, or run the FastAPI loader.
+kfp>=2.10,<3
+mlflow>=2.14
+fastapi>=0.110
+uvicorn>=0.27

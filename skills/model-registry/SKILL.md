@@ -50,14 +50,11 @@ Moving `champion` (or `production`) requires:
 The pipeline or a reviewer performs the move. Chat does not. See
 [agentic-mlops](../agentic-mlops/SKILL.md).
 
-```python
-def promote(name: str, version: str, min_metric: float) -> None:
-    client = MlflowClient()
-    mv = client.get_model_version(name, version)
-    run = client.get_run(mv.run_id)
-    if run.data.metrics.get("val_mae", 1e9) > min_metric:
-        raise ValueError("eval gate failed")
-    client.set_registered_model_alias(name, "champion", version)
+```bash
+python scripts/eval_gate.py --metrics metrics.json --max val_mae=80
+python scripts/alias_plan.py --name claims-severity --version 12 \
+    --alias staging --metrics metrics.json --max val_mae=80
+# --apply is opt-in. champion also needs --allow-production.
 ```
 
 ## 3. Lineage on the version
@@ -80,6 +77,16 @@ it and tags the outgoing version `rolled_back`. Serving already
 loads `models:/name@champion`, so the endpoint picks up the previous
 artifact on the next load or rollout. Deleting versions is a
 separate, rarer act — and an irreversible one.
+
+## Scripts
+
+- [`scripts/eval_gate.py`](scripts/eval_gate.py) — thresholds on a
+  metrics JSON. Stdlib. Exit 1 fails the pipeline.
+- [`scripts/alias_plan.py`](scripts/alias_plan.py) — dry-run alias
+  move after the gate. `--apply` talks to MLflow.
+
+How this fits Kubeflow and serving:
+[ml-pipelines/references/stack.md](../ml-pipelines/references/stack.md).
 
 ## Related skills
 

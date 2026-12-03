@@ -59,9 +59,14 @@ not re-encode columns by hand.
    the alias sees the same version the endpoint serves.
 
 "The new version is registered but prod still serves v3" means the
-alias moved (or did not) independently of the endpoint. Fix the
-wiring: the deploy job must read the alias it just set, or the
-endpoint must watch that alias.
+alias moved independently of the endpoint. Check it:
+
+```bash
+python scripts/serve_alias.py check --alias-version 12 --endpoint-version 3
+```
+
+Exit 1 until they match. Fix the wiring: the deploy job must read
+the alias it just set, or the endpoint must watch that alias.
 
 ## 4. Rollback is the previous alias
 
@@ -82,6 +87,15 @@ not flip 100% traffic from chat; see
 Every prediction should be able to join, later, to features and to
 the label: request id, model name, version, timestamp. That log is
 the input to [model-monitoring](../model-monitoring/SKILL.md).
+
+## Scripts
+
+- [`scripts/serve_alias.py`](scripts/serve_alias.py) — `check` compares
+  alias vs endpoint versions (stdlib). `serve` loads
+  `models:/name@alias` (needs MLflow + FastAPI).
+
+Stack contract:
+[ml-pipelines/references/stack.md](../ml-pipelines/references/stack.md).
 
 ## Related skills
 

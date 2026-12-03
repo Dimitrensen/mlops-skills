@@ -9,8 +9,8 @@ Thirteen Agent Skills for the machine learning lifecycle, from a scoped
 problem to a monitored production model. LLMOps is out of scope.
 
 Each skill is a short procedure an agent loads on demand: when to use
-it, numbered steps, related skills. Tools illustrate the principle.
-They are not the subject.
+it, numbered steps, related skills. A few skills also ship small CLIs.
+Tools illustrate the principle. They are not the subject.
 
 ## Lifecycle
 
@@ -25,6 +25,7 @@ The chain lives in the README mermaid. Cross-cutting:
 | Path | Purpose |
 | ---- | ------- |
 | `skills/<skill>/SKILL.md` | Canonical skill sources (flat) |
+| `skills/<skill>/scripts/` | Optional CLIs (dry-run by default) |
 | `skills/<skill>/references/` | Optional vendor depth |
 | `scripts/check-skills.py` | Validator |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest |

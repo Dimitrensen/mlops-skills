@@ -35,26 +35,18 @@ Do not run two orchestrators for the same DAG.
 
 ## 2. One DAG, typed artifacts, a gate
 
-KFP v2 (illustration):
+Compile the illustration DAG in [`scripts/pipeline.py`](scripts/pipeline.py):
 
-```python
-from kfp import dsl
-
-@dsl.component(base_image="python:3.11")
-def evaluate(model: dsl.Input[dsl.Model], min_mae: float) -> bool:
-    import json
-    metrics = json.loads(open(f"{model.path}/metrics.json").read())
-    return metrics["val_mae"] <= min_mae
-
-@dsl.pipeline(name="train-and-register")
-def pipeline(dataset_uri: str, min_mae: float = 80.0):
-    snap = ingest(dataset_uri=dataset_uri)
-    valid = validate(dataset=snap.outputs["dataset"])
-    trained = train(dataset=valid.outputs["dataset"])
-    passed = evaluate(model=trained.outputs["model"], min_mae=min_mae)
-    with dsl.If(passed.output == True):
-        register(model=trained.outputs["model"])
+```bash
+pip install 'kfp>=2.10,<3'
+python scripts/pipeline.py --out /tmp/train-and-register.yaml
 ```
+
+`train` writes a metrics JSON in the same shape
+[`eval_gate.py`](../model-registry/scripts/eval_gate.py) reads.
+`evaluate` returns a bool. `register` sits inside `dsl.If` and only
+runs when the gate passes. It prints a plan; it does not set a
+Production alias.
 
 Each component is the matching skill:
 [data-ingestion](../data-ingestion/SKILL.md) →
@@ -65,9 +57,9 @@ Each component is the matching skill:
 Pass URIs and artifacts. Do not pass DataFrames through the
 orchestrator's metadata store.
 
-The eval component is the gate. Registration does not run when it
-fails. Serving is a **separate** pipeline or a deploy job, so a
-training failure cannot touch production traffic.
+Serving is a **separate** pipeline or a deploy job, so a training
+failure cannot touch production traffic. The stack contract is
+[references/stack.md](references/stack.md).
 
 ## 3. Schedule, retry, cache
 
@@ -79,7 +71,7 @@ training failure cannot touch production traffic.
 - **Cache** on input hashes so a rerun does not retrain when data
   and code are unchanged.
 
-Compile the pipeline in CI (`kfp.compiler.Compiler().compile(...)`)
+Compile the pipeline in CI (`python scripts/pipeline.py --out ...`)
 and submit the YAML. Pipeline definitions are versioned like code.
 
 ## 4. Diagnose a failed component
@@ -93,6 +85,11 @@ and submit the YAML. Pipeline definitions are versioned like code.
 
 Missing logs stay missing. The next command is the platform's log
 fetch for that run id, not a reconstructed stack trace.
+
+## Scripts
+
+- [`scripts/pipeline.py`](scripts/pipeline.py) — compileable KFP v2
+  DAG with the eval gate. Needs `kfp` to compile, not to read.
 
 ## Related skills
 

@@ -1,0 +1,5 @@
+{
+  "val_mae": 120.0,
+  "slice_region_b_mae": 18.1,
+  "val_recall": 0.4
+}
